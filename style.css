@@ -1652,14 +1652,16 @@ html:not([data-theme="dark"]) .ai-nothing-as-large-section {
     align-items: stretch;
     margin-top: 0;
 }
+/* "Nothing as large as AI" spans the full top row; the green and red
+   panels sit side by side beneath it. */
+.ai-panel--view {
+    grid-column: 1 / -1;
+}
 .ai-panel--experience {
     grid-column: 1;
 }
-.ai-panels-right {
+.ai-panel--dontuse {
     grid-column: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
 }
 .ai-panel {
     border-radius: var(--border-radius);
@@ -1769,7 +1771,7 @@ html:not([data-theme="dark"]) .ai-nothing-as-large-section {
         grid-template-columns: 1fr;
     }
     .ai-panel--experience,
-    .ai-panels-right {
+    .ai-panel--dontuse {
         grid-column: 1;
     }
 }
@@ -2180,6 +2182,20 @@ html:not([data-theme="dark"]) .experience {
     margin-top: 2rem;
 }
 
+.gallery-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.gallery-group-header .gallery-view-all {
+    width: auto;
+    flex-shrink: 0;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.9rem;
+}
+
 .gallery-category-title {
     font-size: 2rem;
     font-weight: 600;
@@ -2533,6 +2549,12 @@ html:not([data-theme="dark"]) .skills-preview .view-portfolio-btn.btn-subtle:hov
     margin-top: 2rem;
 }
 
+.skills-app-icon {
+    position: relative;
+    display: inline-flex;
+    outline: none;
+}
+
 .skills-app-icons img {
     width: 56px;
     height: 56px;
@@ -2541,8 +2563,43 @@ html:not([data-theme="dark"]) .skills-preview .view-portfolio-btn.btn-subtle:hov
     transition: transform 0.2s ease;
 }
 
-.skills-app-icons img:hover {
+/* Bare logos (no built-in app tile) get a white tile to match the others */
+.skills-app-icon--tile img {
+    box-sizing: border-box;
+    padding: 9px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.skills-app-icon:hover img,
+.skills-app-icon:focus-visible img {
     transform: translateY(-4px) scale(1.08);
+}
+
+/* Program name label shown on hover / keyboard focus / tap */
+.skills-app-icon::after {
+    content: attr(data-name);
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 0.6rem);
+    transform: translate(-50%, -4px);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: var(--text-dark);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 5;
+}
+
+.skills-app-icon:hover::after,
+.skills-app-icon:focus::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
 }
 
 .skills-group {
